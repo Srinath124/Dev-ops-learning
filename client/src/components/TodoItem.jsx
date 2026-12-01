@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './TodoItem.css';
 
 function TodoItem({ todo, onToggleComplete, onDeleteTodo, onUpdateTodo }) {
@@ -6,10 +6,23 @@ function TodoItem({ todo, onToggleComplete, onDeleteTodo, onUpdateTodo }) {
   const [editedTitle, setEditedTitle] = useState(todo.title);
   const [editedDescription, setEditedDescription] = useState(todo.description);
 
+  useEffect(() => {
+    if (!isEditing) {
+      setEditedTitle(todo.title);
+      setEditedDescription(todo.description);
+    }
+  }, [todo, isEditing]);
+
   const handleSaveEdit = () => {
+    const trimmedTitle = editedTitle.trim();
+    if (!trimmedTitle) {
+      alert('Title is required');
+      return;
+    }
+
     onUpdateTodo(todo.id, {
-      title: editedTitle,
-      description: editedDescription,
+      title: trimmedTitle,
+      description: editedDescription.trim(),
     });
     setIsEditing(false);
   };

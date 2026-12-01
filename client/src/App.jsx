@@ -33,7 +33,7 @@ function App() {
   const addTodo = async (newTodo) => {
     try {
       const response = await axios.post(API_URL, newTodo);
-      setTodos([...todos, response.data]);
+      setTodos((prevTodos) => [...prevTodos, response.data]);
     } catch (err) {
       setError('Failed to add todo');
       console.error('Error adding todo:', err);
@@ -43,7 +43,9 @@ function App() {
   const updateTodo = async (id, updatedData) => {
     try {
       const response = await axios.put(`${API_URL}/${id}`, updatedData);
-      setTodos(todos.map((todo) => (todo.id === id ? response.data : todo)));
+      setTodos((prevTodos) =>
+        prevTodos.map((todo) => (todo.id === id ? response.data : todo))
+      );
     } catch (err) {
       setError('Failed to update todo');
       console.error('Error updating todo:', err);
@@ -53,7 +55,7 @@ function App() {
   const deleteTodo = async (id) => {
     try {
       await axios.delete(`${API_URL}/${id}`);
-      setTodos(todos.filter((todo) => todo.id !== id));
+      setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
     } catch (err) {
       setError('Failed to delete todo');
       console.error('Error deleting todo:', err);

@@ -83,4 +83,4 @@ jobs:
 
       - name: Server build check
         working-directory: ./server
-        run: node -c index.js
+        run: node -c index.js && node -c routes/todos.js
